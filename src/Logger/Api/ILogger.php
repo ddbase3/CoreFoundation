@@ -194,7 +194,7 @@ interface ILogger {
 	 * @param string $scope  The log scope to retrieve from
 	 * @param int    $num    Maximum number of log entries (default: 50)
 	 * @param bool   $reverse Whether to return logs in reverse chronological order (default: true)
-	 * @return array<int, array<string, mixed>> List of logs, each log as associative array
+	 * @return array<int, array<string, mixed>> Log entries as associative arrays. A backend with a stable record identity exposes it as `id` (string or int), unique within the scope and unchanged across reads. Backends without such an identity omit `id`. Callers must not assume all backends supply an ID.
 	 */
 	public function getLogs(string $scope, int $num = 50, bool $reverse = true): array;
 
