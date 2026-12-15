@@ -5,3 +5,7 @@ CoreFoundation contains PHP contracts and data types. It does not register a sto
 This document does not assert legal compliance for deployments. See the consuming implementations' verified `PRIVACY.md` and the repository privacy requirements.
 
 The logger contract permits existing record identities in scoped log results for stable presentation. CoreFoundation does not itself persist, retrieve or transmit log records.
+
+## Fixed settings definition contract
+
+The shared availability helper evaluates static technical names and booleans. It does not collect personal data, resolve credentials, persist records or contact external recipients. Domain owners continue to govern actual configuration and data processing.
