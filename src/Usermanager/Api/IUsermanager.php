@@ -42,6 +42,8 @@ interface IUsermanager {
 	/**
 	 * Looks up a native user without assuming IDs are shared between different authorities.
 	 * The result describes identity and may include native role metadata, not an access grant.
+	 * Native IDs identify the same account across login changes. The host owns account deletion
+	 * and must complete its account-scoped data and credential erasure before ID reuse.
 	 *
 	 * @param int|string $id Host-specific User::$id, not the display login or a cross-host ID
 	 * @return User|null The matched native user, or null when absent/unsupported

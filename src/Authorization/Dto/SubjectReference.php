@@ -19,7 +19,11 @@ namespace Base3\CoreFoundation\Authorization\Dto;
 
 use InvalidArgumentException;
 
-/** A principal identifier within the owning identity authority, not a globally meaningful user ID. */
+/**
+ * A principal identifier within the owning identity authority.
+ * For kind "user", id is the native User::$id accepted by IUsermanager::getUserById().
+ * Its representation may be int or string. A login has no special meaning here.
+ */
 final readonly class SubjectReference {
 
 	public function __construct(

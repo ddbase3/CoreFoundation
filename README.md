@@ -11,3 +11,7 @@ The module ID, PHP namespace and runtime technical names are separate identities
 ## Fixed settings definitions
 
 `Settings\Api\IFixedSettingsDefinition` and `Settings\Base\AbstractFixedSettingsDefinition` provide the shared discovery and default-availability contract. The base returns `true`. `Settings\FixedSettingsDefinitionAvailability` evaluates a single static `array<string,bool>` of exact definition `getName()` values. Explicit values win, absent names use definition defaults. The existing container owns registration and `NOOVERWRITE`; the helper never writes to the container. Domain configuration owners still own identities, effective settings and storage. No ClassMap filtering or settings persistence is performed here.
+
+## Native identity in authorization
+
+A user-kind `SubjectReference` carries the exact native `User::$id` within its authority, not a login. An explicit subject identifies the account whose permission is being evaluated; it does not change the calling process's authenticated actor. The host owns identity resolution and authorization. Native IDs stay stable across login changes, and a host may reuse an ID only after completing the previous account's deletion, including account-owned plugin data and credentials.
