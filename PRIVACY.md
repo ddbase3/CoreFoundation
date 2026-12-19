@@ -19,3 +19,5 @@ The module lifecycle status and plan DTOs carry technical module identities and 
 ## ClassMap interface discovery
 
 The existing local classmap cache additionally contains technical interface names without implementations. No PHPDoc, user data, credentials, new storage or external recipients are introduced. Existing cache access, retention and deletion rules remain applicable.
+
+Classmap cache publication applies the process umask before atomic replacement. Access is additionally restricted by the deployment artifact directory permissions.

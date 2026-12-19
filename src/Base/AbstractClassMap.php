@@ -705,7 +705,9 @@ abstract class AbstractClassMap implements IClassMap, ICheck {
 		$temp = tempnam(dirname($file), '.classmap-');
 		if ($temp === false) throw new \RuntimeException('Could not create classmap cache.');
 		try {
-			if (file_put_contents($temp, $contents) !== strlen($contents) || !rename($temp, $file)) {
+			if (file_put_contents($temp, $contents) !== strlen($contents)
+				|| !chmod($temp, 0666 & ~umask())
+				|| !rename($temp, $file)) {
 				throw new \RuntimeException('Could not publish classmap cache.');
 			}
 		} finally {

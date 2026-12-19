@@ -23,3 +23,5 @@ The Module subsystem defines neutral lifecycle operations, owner participation, 
 ## ClassMap interface discovery
 
 `IClassMap::getInterfaces()` lists unique interface names in the existing scan scope, including declarations without implementations. `getClassesByInterface()` returns indexed concrete class names without constructing instances. Neither method resolves container assignments. Existing module selection and Composer scope remain unchanged. Refresh the classmap with `generate(true)` after source changes. The XRM cache identity is advanced for the extended index.
+
+Cache files are published atomically with ordinary file creation permissions (0666 masked by the process umask). The deployment must provide a private artifact directory and a compatible umask for its CLI and web users.
