@@ -46,7 +46,7 @@ interface IUsermanager {
 	 * and must complete its account-scoped data and credential erasure before ID reuse.
 	 *
 	 * @param int|string $id Host-specific User::$id, not the display login or a cross-host ID
-	 * @return User|null The matched native user, or null when absent/unsupported
+	 * @return User|null The matched native user, or null when absent, retired, or unsupported
 	 */
 	public function getUserById(int|string $id): ?User;
 

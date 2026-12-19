@@ -15,3 +15,7 @@ The module ID, PHP namespace and runtime technical names are separate identities
 ## Native identity in authorization
 
 A user-kind `SubjectReference` carries the exact native `User::$id` within its authority, not a login. An explicit subject identifies the account whose permission is being evaluated; it does not change the calling process's authenticated actor. The host owns identity resolution and authorization. Native IDs stay stable across login changes, and a host may reuse an ID only after completing the previous account's deletion, including account-owned plugin data and credentials.
+
+## Module lifecycle and privacy
+
+The Module subsystem defines neutral lifecycle operations, owner participation, removal plans and read-only status. Privacy defines the common provider/workflow contracts, subject and result types; see [privacy contracts](docs/privacy-contracts.md). Runtime lifecycle belongs to Core and request persistence to PrivacyDesk, not CoreFoundation.

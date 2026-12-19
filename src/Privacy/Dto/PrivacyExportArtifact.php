@@ -1,0 +1,43 @@
+<?php declare(strict_types=1);
+
+/***********************************************************************
+ * This file is part of CoreFoundation for BASE3 Framework.
+ *
+ * CoreFoundation defines the stable shared contracts of BASE3 Framework.
+ * It owns framework interfaces, models, DTOs, exceptions and common bases.
+ * Concrete core implementations depend on it, never the reverse.
+ *
+ * Developed by Daniel Dahme
+ * Licensed under GPL-3.0
+ * https://www.gnu.org/licenses/gpl-3.0.en.html
+ *
+ * https://base3.de
+ * https://github.com/ddbase3/Base3Framework
+ **********************************************************************/
+
+namespace Base3\CoreFoundation\Privacy\Dto;
+
+use InvalidArgumentException;
+
+/** Owner-scoped export reference, never a public URL or a server filesystem path. */
+final readonly class PrivacyExportArtifact {
+	/**
+	 * @param string $id Opaque owner-local artifact identifier
+	 * @param string $name Suggested safe display filename
+	 * @param string $mediaType Declared content type
+	 * @param int|null $sizeBytes Verified size or unknown
+	 * @throws InvalidArgumentException Invalid descriptor
+	 */
+	public function __construct(
+		public string $id,
+		public string $name,
+		public string $mediaType,
+		public ?int $sizeBytes = null
+	) {
+		if (trim($id) === '' || trim($name) === '' || str_contains($name, '/') || str_contains($name, '\\')
+			|| in_array($name, ['.', '..'], true) || preg_match('/[\x00-\x1f\x7f]/', $name)
+			|| trim($mediaType) === '' || ($sizeBytes !== null && $sizeBytes < 0)) {
+			throw new InvalidArgumentException('Invalid export artifact descriptor.');
+		}
+	}
+}

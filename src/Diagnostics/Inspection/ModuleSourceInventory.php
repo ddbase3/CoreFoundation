@@ -127,6 +127,12 @@ final class ModuleSourceInventory {
 				}
 			}
 		}
+		if (array_key_exists('lifecycle', $data) && !in_array($data['lifecycle'], ['managed', 'declarative'], true)) {
+			$errors[] = 'Invalid lifecycle declaration in ' . basename($root);
+		}
+		if (array_key_exists('lifecycle', $data) && !in_array($data['lifecycle'], ['managed', 'declarative'], true)) {
+			$errors[] = 'Invalid lifecycle declaration in ' . basename($root);
+		}
 		return ['manifest' => $data, 'errors' => $errors];
 	}
 

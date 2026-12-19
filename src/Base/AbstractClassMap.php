@@ -48,8 +48,7 @@ abstract class AbstractClassMap implements IClassMap, ICheck {
 	protected function getModuleScanTargets(?array $selected = null): array {
 		$registry = $this->container->get(IModuleRegistry::class);
 		$targets = [];
-		foreach ($registry->getModuleNames() as $moduleName) {
-			if ($selected !== null && !in_array($moduleName, $selected, true)) continue;
+		foreach ($selected ?? $registry->getModuleNames() as $moduleName) {
 			$root = rtrim($registry->requireModulePath($moduleName), '/\\');
 			if (!is_dir($root . '/src')) continue;
 			$manifestFile = $root . '/base3.json';
@@ -69,12 +68,26 @@ abstract class AbstractClassMap implements IClassMap, ICheck {
 		return $targets;
 	}
 
+	/** Cache identity covers the existing classmap's actual selected roots. */
+	protected function cacheIdentity(): string {
+		$targets = $this->getScanTargets();
+		foreach ($targets as &$target) {
+			$manifest = $target['basedir'] . '/' . ($target['app'] ?? '') . '/base3.json';
+			$target['manifestChecksum'] = is_file($manifest) ? hash_file('sha256', $manifest) : null;
+		}
+		unset($target);
+		return hash('sha256', serialize([static::class, $targets]));
+	}
+
 	protected function &getMap(): array {
-		if (!isset($this->map)) {
-			if (!file_exists($this->classMapFile) || filesize($this->classMapFile) === 0) {
+		if ($this->map === null) {
+			$cached = is_file($this->classMapFile) && filesize($this->classMapFile) > 0
+				? require $this->classMapFile : null;
+			if (!is_array($cached) || ($cached['identity'] ?? null) !== $this->cacheIdentity() || !is_array($cached['map'] ?? null)) {
 				$this->generate(true);
+			} else {
+				$this->map = $cached['map'];
 			}
-			$this->map = require $this->classMapFile;
 		}
 		return $this->map;
 	}
@@ -88,21 +101,25 @@ abstract class AbstractClassMap implements IClassMap, ICheck {
 		}
 
 		$cache = require $this->ctorCacheFile;
-		$this->ctorCache = is_array($cache) ? $cache : [];
+		$this->ctorCache = is_array($cache) && ($cache['identity'] ?? null) === $this->cacheIdentity() && is_array($cache['recipes'] ?? null)
+			? $cache['recipes'] : [];
 		return $this->ctorCache;
 	}
 
 	public function generate($regenerate = false): void {
-		if (!$regenerate && file_exists($this->classMapFile) && filesize($this->classMapFile) > 0) return;
+		if (!$regenerate) {
+			$this->getMap();
+			return;
+		}
 
-		if (!is_writable(DIR_TMP)) die('Directory /tmp has to be writable.');
+		if (!is_writable(DIR_TMP)) throw new \RuntimeException('Classmap cache directory must be writable.');
 
 		$this->map = [];
 
 		if (method_exists($this, 'generateFromComposerClassMap')) {
 			$this->generateFromComposerClassMap();
-			$this->writeClassMap();
 			$this->generateConstructorCache();
+			$this->writeClassMap();
 			return;
 		}
 
@@ -126,8 +143,8 @@ abstract class AbstractClassMap implements IClassMap, ICheck {
 			}
 		}
 
-		$this->writeClassMap();
 		$this->generateConstructorCache();
+		$this->writeClassMap();
 	}
 
 	protected function scanClasses(&$classes, $basedir, $app, $subdir = "", $subns = "", $path = ""): void {
@@ -608,9 +625,9 @@ abstract class AbstractClassMap implements IClassMap, ICheck {
 		}
 
 		$str = "<?php return ";
-		$str .= var_export($recipes, true);
+		$str .= var_export(['identity' => $this->cacheIdentity(), 'recipes' => $recipes], true);
 		$str .= ";\n";
-		file_put_contents($this->ctorCacheFile, $str);
+		$this->writeCache($this->ctorCacheFile, $str);
 
 		$this->ctorCache = $recipes;
 	}
@@ -654,8 +671,21 @@ abstract class AbstractClassMap implements IClassMap, ICheck {
 
 	protected function writeClassMap(): void {
 		$str = "<?php return ";
-		$str .= var_export($this->map, true);
+		$str .= var_export(['identity' => $this->cacheIdentity(), 'map' => $this->map], true);
 		$str .= ";\n";
-		file_put_contents($this->classMapFile, $str);
+		$this->writeCache($this->classMapFile, $str);
+	}
+
+	/** Publish a complete cache file, never a partially written PHP expression. */
+	private function writeCache(string $file, string $contents): void {
+		$temp = tempnam(dirname($file), '.classmap-');
+		if ($temp === false) throw new \RuntimeException('Could not create classmap cache.');
+		try {
+			if (file_put_contents($temp, $contents) !== strlen($contents) || !rename($temp, $file)) {
+				throw new \RuntimeException('Could not publish classmap cache.');
+			}
+		} finally {
+			if (is_file($temp)) unlink($temp);
+		}
 	}
 }

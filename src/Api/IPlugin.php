@@ -20,7 +20,7 @@ namespace Base3\CoreFoundation\Api;
 /**
  * Interface IPlugin
  *
- * Defines a plugin that can be initialized with a service container and perform setup logic.
+ * Defines a plugin initialized with its service container for runtime composition.
  */
 interface IPlugin {
 
@@ -32,9 +32,11 @@ interface IPlugin {
 	public function __construct(IContainer $container);
 
 	/**
-	 * Initializes the plugin (e.g. registers services, performs setup).
+	 * Initializes runtime composition (e.g. registers services).
 	 *
 	 * Called after construction to allow the plugin to configure its dependencies.
+	 * Not installation, upgrade, activation, deactivation or uninstall.
+	 * Do not perform destructive or persistent lifecycle work here.
 	 *
 	 * @return void
 	 */

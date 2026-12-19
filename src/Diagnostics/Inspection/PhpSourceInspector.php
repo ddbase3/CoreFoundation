@@ -23,13 +23,13 @@ use ParseError;
 final class PhpSourceInspector {
 
 	/**
-	 * @return array{namespace:string,namespaces:list<string>,types:list<string>,imports:array<string,string>,references:list<string>,staticName:?string,dynamicName:bool,classType:bool,abstractType:bool,migration:bool,migrationCertain:bool,legacyMarker:bool,downDeclared:bool,downSignature:bool,error:?string}
+	 * @return array{namespace:string,namespaces:list<string>,types:list<string>,imports:array<string,string>,references:list<string>,staticName:?string,dynamicName:bool,classType:bool,abstractType:bool,interfaces:list<string>,parent:?string,migration:bool,migrationCertain:bool,legacyMarker:bool,downDeclared:bool,downSignature:bool,error:?string}
 	 */
 	public function inspect(string $file): array {
 		$result = [
 			'namespace' => '', 'namespaces' => [], 'types' => [], 'imports' => [], 'references' => [],
 			'staticName' => null, 'dynamicName' => false, 'classType' => false, 'abstractType' => false,
-			'migration' => false, 'migrationCertain' => false, 'legacyMarker' => false,
+			'interfaces' => [], 'parent' => null, 'migration' => false, 'migrationCertain' => false, 'legacyMarker' => false,
 			'downDeclared' => false, 'downSignature' => false,
 			'error' => null
 		];
@@ -49,6 +49,7 @@ final class PhpSourceInspector {
 		$excluded = [];
 		$imported = [];
 		$implemented = [];
+		$parent = null;
 		$count = count($tokens);
 		for($i = 0; $i < $count; $i++) {
 			$token = $tokens[$i];
@@ -65,6 +66,16 @@ final class PhpSourceInspector {
 				}
 				$result['namespace'] = trim($name);
 				$result['namespaces'][] = $result['namespace'];
+			}
+			if ($id === T_EXTENDS && $depth === 0 && $result['classType']) {
+				for ($j = $i + 1; $j < $count; $j++) {
+					$part = $tokens[$j];
+					if (is_array($part) && in_array($part[0], [T_STRING, T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED, T_NAME_RELATIVE], true)) {
+						$parent = $part[1];
+						break;
+					}
+					if ($part === '{') break;
+				}
 			}
 			if($id === T_IMPLEMENTS && $depth === 0 && $result['classType']) {
 				for($j = $i + 1; $j < $count && $tokens[$j] !== '{'; $j++) {
@@ -118,6 +129,8 @@ final class PhpSourceInspector {
 		$result['imports'] = $imported;
 		$result['references'] = array_values(array_unique($references));
 		$interfaces = array_map(fn(string $name): string => $this->resolveType($name, $result['namespace'], $imported), $implemented);
+		$result['interfaces'] = $interfaces;
+		$result['parent'] = $parent === null ? null : $this->resolveType($parent, $result['namespace'], $imported);
 		$directMigration = in_array('Base3\CoreFoundation\Migration\Api\IDatabaseMigration', $interfaces, true);
 		$result['legacyMarker'] = in_array('Base3\CoreFoundation\Migration\Api\ILegacyDatabaseMigration', $interfaces, true);
 		$methods = [];
