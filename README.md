@@ -19,3 +19,7 @@ A user-kind `SubjectReference` carries the exact native `User::$id` within its a
 ## Module lifecycle and privacy
 
 The Module subsystem defines neutral lifecycle operations, owner participation, removal plans and read-only status. Privacy defines the common provider/workflow contracts, subject and result types; see [privacy contracts](docs/privacy-contracts.md). Runtime lifecycle belongs to Core and request persistence to PrivacyDesk, not CoreFoundation.
+
+## ClassMap interface discovery
+
+`IClassMap::getInterfaces()` lists unique interface names in the existing scan scope, including declarations without implementations. `getClassesByInterface()` returns indexed concrete class names without constructing instances. Neither method resolves container assignments. Existing module selection and Composer scope remain unchanged. Refresh the classmap with `generate(true)` after source changes. The XRM cache identity is advanced for the extended index.

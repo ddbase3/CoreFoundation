@@ -76,7 +76,7 @@ abstract class AbstractClassMap implements IClassMap, ICheck {
 			$target['manifestChecksum'] = is_file($manifest) ? hash_file('sha256', $manifest) : null;
 		}
 		unset($target);
-		return hash('sha256', serialize([static::class, $targets]));
+		return hash('sha256', serialize([static::class, $targets, 2]));
 	}
 
 	protected function &getMap(): array {
@@ -174,19 +174,38 @@ abstract class AbstractClassMap implements IClassMap, ICheck {
 			$namespace = implode("\\", $nsparts);
 			$classname = $namespace . "\\" . substr($entry, 0, -4);
 
-			if (!class_exists($classname, false)) continue;
-
-			$rc = new \ReflectionClass($classname);
-			if ($rc->isAbstract()) continue;
-
-			$interfaces = class_implements($classname);
-
-			$classes[] = [
-				"file" => $fullentry,
-				"class" => $classname,
-				"interfaces" => $interfaces
-			];
+			$record = $this->describeClassMapEntry($classname, $fullentry);
+			if ($record !== null) $classes[] = $record;
 		}
+	}
+
+	protected function describeClassMapEntry(string $class, string $file): ?array {
+		if (!class_exists($class, false) && !interface_exists($class, false)) return null;
+
+		$rc = new \ReflectionClass($class);
+		if (!$rc->isInterface() && $rc->isAbstract()) return null;
+
+		return [
+			'file' => $file,
+			'class' => $class,
+			'interfaces' => $rc->getInterfaceNames(),
+			'isInterface' => $rc->isInterface()
+		];
+	}
+
+	public function getInterfaces(): array {
+		$interfaces = [];
+		foreach ($this->getMap() as $data) {
+			foreach (array_keys($data['interface'] ?? []) as $interface)
+				$interfaces[$interface] = true;
+		}
+		$names = array_keys($interfaces);
+		sort($names, SORT_STRING);
+		return $names;
+	}
+
+	public function getClassesByInterface(string $interface): array {
+		return array_values(array_unique($this->findClassesByInterface($interface)));
 	}
 
 	public function getApps() {
@@ -653,6 +672,11 @@ abstract class AbstractClassMap implements IClassMap, ICheck {
 
 	protected function fillClassMap(string $app, array $classes): void {
 		foreach ($classes as $c) {
+			if ($c['isInterface'] ?? false) {
+				$this->map[$app]['interface'][$c['class']] ??= [];
+				continue;
+			}
+
 			foreach ($c['interfaces'] as $interface) {
 				$this->map[$app]['interface'][$interface][] = $c['class'];
 			}

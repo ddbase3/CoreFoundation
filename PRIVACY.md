@@ -15,3 +15,7 @@ Native user subject references contain the authority and native user ID. Login c
 ## Module and privacy contracts
 
 The module lifecycle status and plan DTOs carry technical module identities and non-personal evidence only. Privacy DTOs may carry the exact native user ID or opaque external subject reference, originating actor, subject-scoped request parameters, processing information, owner results and opaque artifact references. Only neutral in-memory PHP contracts/types live here; they introduce no persistence, transmission, job, export allocation or recipient. Consuming owners determine authorized access, minimization, retention, actual operation execution and the protected lifetime of files and streams. A DTO or static provider declaration is not evidence of compliance. See docs/privacy-contracts.md.
+
+## ClassMap interface discovery
+
+The existing local classmap cache additionally contains technical interface names without implementations. No PHPDoc, user data, credentials, new storage or external recipients are introduced. Existing cache access, retention and deletion rules remain applicable.

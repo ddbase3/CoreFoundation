@@ -61,6 +61,26 @@ interface IClassMap {
 	public function getApps();
 
 	/**
+	 * Lists unique fully qualified interface names in the current class map.
+	 * Includes declarations without concrete implementations and interfaces
+	 * referenced by indexed classes. Does not instantiate services.
+	 * Uses the existing scan scope and cache; generate(true) refreshes it.
+	 *
+	 * @return list<string> Interface names, sorted by name; empty if none
+	 */
+	public function getInterfaces(): array;
+
+	/**
+	 * Lists indexed concrete implementation classes across all apps.
+	 * May autoload classes but does not instantiate them or resolve DI services.
+	 * Unknown interfaces and interfaces without implementations return an empty list.
+	 *
+	 * @param string $interface Fully qualified interface name
+	 * @return list<string> Unique available implementation class names
+	 */
+	public function getClassesByInterface(string $interface): array;
+
+	/**
 	 * Retrieves one or more instances matching the given search criteria.
 	 *
 	 * The $criteria array may contain:
