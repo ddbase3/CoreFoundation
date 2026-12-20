@@ -27,3 +27,7 @@ The Module subsystem defines neutral lifecycle operations, owner participation, 
 Cache files are published atomically with ordinary file creation permissions (0666 masked by the process umask). The deployment must provide a private artifact directory and a compatible umask for its CLI and web users.
 
 The shared `Worker/Base/AbstractCalendarJobPolicy` builds typed calendar schemas and evaluates and records successful local calendar-date runs via the existing `IStateStore` contract. Concrete policy classes remain in Core. The existing policy resolver uses a declared schema title for display when provided.
+
+The IAudienceCatalog contract describes logical audience membership for a supplied
+trusted host subject, independent of the current request actor. Core registers the
+default shared implementation. This API never grants native permissions.

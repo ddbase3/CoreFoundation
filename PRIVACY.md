@@ -27,3 +27,8 @@ Classmap cache publication applies the process umask before atomic replacement. 
 The shared schema validator and policy resolver validate settings in memory. Policies may use their existing StateStore markers. No new recipients, transfer, storage or retention.
 
 The calendar policy base reads and writes only the existing per-job/instance operational completion timestamp and evaluates configured calendar fields in memory. It introduces no additional data store, personal-data processing, recipients, external transfers or retention period. The runtime operator retains and protects policy state with the existing StateStore retention and access controls.
+
+The IAudienceCatalog API specifies read-only evaluation of logical group criteria
+for a trusted subject. The Foundation introduces no identity lookup, persistence,
+transfer, or new recipient; those responsibilities remain with the configured host
+and Core implementation.
