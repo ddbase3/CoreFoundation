@@ -2,7 +2,7 @@
 	"manifestVersion": 1,
 	"name": "CoreFoundation",
 	"namespace": "Base3\\CoreFoundation",
-	"version": "5.1.2",
+	"version": "5.1.5",
 	"description": "BASE3 framework contracts, value objects, models, exceptions, common bases and neutral helpers.",
 	"license": "GPL-3.0-or-later",
 	"dependencies": {}

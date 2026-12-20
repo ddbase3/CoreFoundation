@@ -45,24 +45,7 @@ abstract class AbstractLogicalJobExecutionPolicy extends AbstractJobExecutionPol
 	}
 
 	protected function createPolicy(array $definition): ?IJobExecutionPolicy {
-		$name = $definition['policy'] ?? null;
-		if (!is_scalar($name) || trim((string)$name) === '') {
-			return null;
-		}
-
-		$policy = $this->classMap->getInstanceByInterfaceName(
-			IJobExecutionPolicy::class,
-			(string)$name
-		);
-
-		if (!$policy instanceof IJobExecutionPolicy) {
-			return null;
-		}
-
-		$policyData = $definition['data'] ?? [];
-		$policy->setData(is_array($policyData) ? $policyData : []);
-
-		return $policy;
+		return (new \Base3\CoreFoundation\Worker\Policy\JobExecutionPolicyResolver($this->classMap))->resolve($definition);
 	}
 
 	protected function extractPolicyDefinitions(array $data): array {

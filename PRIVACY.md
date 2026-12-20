@@ -21,3 +21,9 @@ The module lifecycle status and plan DTOs carry technical module identities and 
 The existing local classmap cache additionally contains technical interface names without implementations. No PHPDoc, user data, credentials, new storage or external recipients are introduced. Existing cache access, retention and deletion rules remain applicable.
 
 Classmap cache publication applies the process umask before atomic replacement. Access is additionally restricted by the deployment artifact directory permissions.
+
+## Mailing integration
+
+The shared schema validator and policy resolver validate settings in memory. Policies may use their existing StateStore markers. No new recipients, transfer, storage or retention.
+
+The calendar policy base reads and writes only the existing per-job/instance operational completion timestamp and evaluates configured calendar fields in memory. It introduces no additional data store, personal-data processing, recipients, external transfers or retention period. The runtime operator retains and protects policy state with the existing StateStore retention and access controls.
