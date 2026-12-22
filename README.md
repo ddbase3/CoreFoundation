@@ -31,3 +31,12 @@ The shared `Worker/Base/AbstractCalendarJobPolicy` builds typed calendar schemas
 The IAudienceCatalog contract describes logical audience membership for a supplied
 trusted host subject, independent of the current request actor. Core registers the
 default shared implementation. This API never grants native permissions.
+
+## Neutral nested-set contract
+
+`Tree/Api/INestedSetService` defines atomic insert, move, deleteSubtree and
+rebuild operations. `Tree/Dto/NestedSetDefinition` validates code-owned SQL
+identifiers for a specific domain tree scope. Implementation and database
+locking live in Core, not in this Foundation. The contract stores nothing
+and does not authorize requests. Test:
+`php plugin/CoreFoundation/test/Tree/NestedSetDefinitionSmoke.php`.

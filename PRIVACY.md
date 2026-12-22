@@ -32,3 +32,9 @@ The IAudienceCatalog API specifies read-only evaluation of logical group criteri
 for a trusted subject. The Foundation introduces no identity lookup, persistence,
 transfer, or new recipient; those responsibilities remain with the configured host
 and Core implementation.
+
+## Tree definitions
+
+The neutral `NestedSetDefinition` and `INestedSetService` contract store no
+personal data. Implementations and domain plugins control the actual
+transactional data operations, access rights and retention requirements.
