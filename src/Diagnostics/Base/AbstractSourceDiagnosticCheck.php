@@ -80,15 +80,7 @@ abstract class AbstractSourceDiagnosticCheck implements IDiagnosticCheck {
 	protected function report(array $failures, array $warnings, int $inspected): DiagnosticCheckResult {
 		$status = $failures ? DiagnosticCheckResult::FAILED : ($warnings ? DiagnosticCheckResult::WARNING : DiagnosticCheckResult::PASSED);
 		$notes = array_merge($failures, $warnings);
-		$examples = [];
-		foreach(array_slice($notes, 0, 3) as $note) {
-			$note = (string)preg_replace('/[<>&"\x00-\x1F\x7F]/u', '?', $note);
-			$examples[] = strlen($note) > 150 ? substr($note, 0, 147) . '...' : $note;
-		}
-		$sample = implode('; ', $examples);
-		if(count($notes) > 3) {
-			$sample .= '; ... (+' . (count($notes) - 3) . ')';
-		}
+		$sample = (string)preg_replace('/[<>&"\x00-\x1F\x7F]/u', '?', implode('; ', $notes));
 		return new DiagnosticCheckResult(
 			$status,
 			$status,
