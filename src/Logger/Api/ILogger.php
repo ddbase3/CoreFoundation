@@ -8,11 +8,11 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Logger\Api;
@@ -29,28 +29,44 @@ interface ILogger {
 	// PSR-3 Log Levels
 	// -----------------------------------------------------
 
-	/** System is unusable. */
+	/**
+	 * System is unusable.
+	 */
 	public const EMERGENCY = 'emergency';
 
-	/** Action must be taken immediately. */
+	/**
+	 * Action must be taken immediately.
+	 */
 	public const ALERT = 'alert';
 
-	/** Critical conditions. */
+	/**
+	 * Critical conditions.
+	 */
 	public const CRITICAL = 'critical';
 
-	/** Runtime errors that do not require immediate action but should be logged. */
+	/**
+	 * Runtime errors that do not require immediate action but should be logged.
+	 */
 	public const ERROR = 'error';
 
-	/** Exceptional occurrences that are not errors. */
+	/**
+	 * Exceptional occurrences that are not errors.
+	 */
 	public const WARNING = 'warning';
 
-	/** Normal but significant events. */
+	/**
+	 * Normal but significant events.
+	 */
 	public const NOTICE = 'notice';
 
-	/** Interesting events, like user logins or SQL logs. */
+	/**
+	 * Interesting events, like user logins or SQL logs.
+	 */
 	public const INFO = 'info';
 
-	/** Detailed debug information. */
+	/**
+	 * Detailed debug information.
+	 */
 	public const DEBUG = 'debug';
 
 	// -----------------------------------------------------
@@ -214,4 +230,3 @@ interface ILogger {
 	// public function log(string $level, string|\Stringable $message, array $context = []): void;
 	*/
 }
-

@@ -8,11 +8,11 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Settings\Base;
@@ -29,7 +29,9 @@ use LogicException;
  */
 abstract class AbstractSettingsStore implements ISettingsStore {
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function get(string $group, string $name, array $default = []): array {
 		return $default;
 	}
@@ -47,7 +49,9 @@ abstract class AbstractSettingsStore implements ISettingsStore {
 		throw new LogicException(static::class . ' does not implement set().');
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function has(string $group, string $name): bool {
 		return false;
 	}
@@ -64,17 +68,23 @@ abstract class AbstractSettingsStore implements ISettingsStore {
 		throw new LogicException(static::class . ' does not implement remove().');
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function getGroup(string $group): array {
 		return [];
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function save(): void {
 		// This base does not buffer writes.
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function reload(): void {
 		// This base has no storage to reload.
 	}

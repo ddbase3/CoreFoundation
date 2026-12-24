@@ -8,11 +8,11 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\State\Base;
@@ -29,12 +29,16 @@ use LogicException;
  */
 abstract class AbstractStateStore implements IStateStore {
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function get(string $key, mixed $default = null): mixed {
 		return $default;
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function has(string $key): bool {
 		return false;
 	}
@@ -52,7 +56,9 @@ abstract class AbstractStateStore implements IStateStore {
 		throw new LogicException(static::class . ' does not implement set().');
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function delete(string $key): bool {
 		return false;
 	}
@@ -70,12 +76,16 @@ abstract class AbstractStateStore implements IStateStore {
 		throw new LogicException(static::class . ' does not implement setIfNotExists().');
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function listKeys(string $prefix): array {
 		return [];
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function flush(): void {
 		// This base has no buffered writes.
 	}

@@ -8,11 +8,11 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Diagnostics\Base;
@@ -23,10 +23,13 @@ use Base3\CoreFoundation\Diagnostics\Dto\DiagnosticCheckResult;
 use Base3\CoreFoundation\Diagnostics\Inspection\ModuleSourceInventory;
 use FilesystemIterator;
 use RecursiveDirectoryIterator;
+use RecursiveCallbackFilterIterator;
 use RecursiveIteratorIterator;
 use Throwable;
 
-/** Shared read-only inspection and safe result formatting for source diagnostics. */
+/**
+ * Shared read-only inspection and safe result formatting for source diagnostics.
+ */
 abstract class AbstractSourceDiagnosticCheck implements IDiagnosticCheck {
 
 	public function __construct(
@@ -43,13 +46,19 @@ abstract class AbstractSourceDiagnosticCheck implements IDiagnosticCheck {
 	/**
 	 * @param list<string> $failures
 	 * @param list<string> $warnings
+	 * @param list<string> $moduleRoots Discovered module boundaries, including invalid manifests
 	 * @return list<string>
 	 */
-	protected function phpFiles(string $root, array &$failures, array &$warnings): array {
+	protected function phpFiles(string $root, array &$failures, array &$warnings, array $moduleRoots = []): array {
 		$files = [];
 		$excluded = [];
 		try {
-			$iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS));
+			$boundaries = array_fill_keys($moduleRoots, true);
+			$directory = new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS);
+			$filter = new RecursiveCallbackFilterIterator($directory, static function ($entry) use ($boundaries): bool {
+				return !$entry->isDir() || !isset($boundaries[$entry->getPathname()]);
+			});
+			$iterator = new RecursiveIteratorIterator($filter);
 			foreach($iterator as $entry) {
 				$path = $entry->getPathname();
 				$relative = ltrim(substr($path, strlen(rtrim($root, '/\\'))), '/\\');

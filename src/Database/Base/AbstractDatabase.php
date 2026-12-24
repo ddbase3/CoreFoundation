@@ -8,11 +8,11 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Database\Base;
@@ -31,67 +31,93 @@ use LogicException;
  */
 abstract class AbstractDatabase implements IDatabase {
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function connect(): void {
 		throw new LogicException(static::class . ' does not implement connect().');
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function connected(): bool {
 		return false;
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function disconnect(): void {
 		// No connection is owned by this base.
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function beginTransaction(): void {
 		throw new LogicException(static::class . ' does not implement beginTransaction().');
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function commit(): void {
 		throw new LogicException(static::class . ' does not implement commit().');
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function rollback(): void {
 		throw new LogicException(static::class . ' does not implement rollback().');
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function nonQuery(string $query): void {
 		throw new LogicException(static::class . ' does not implement nonQuery().');
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function scalarQuery(string $query): mixed {
 		throw new LogicException(static::class . ' does not implement scalarQuery().');
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function singleQuery(string $query): ?array {
 		throw new LogicException(static::class . ' does not implement singleQuery().');
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function &listQuery(string $query): array {
 		throw new LogicException(static::class . ' does not implement listQuery().');
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function &multiQuery(string $query): array {
 		throw new LogicException(static::class . ' does not implement multiQuery().');
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function affectedRows(): int {
 		return 0;
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function insertId(): int|string {
 		return 0;
 	}
@@ -107,17 +133,23 @@ abstract class AbstractDatabase implements IDatabase {
 		throw new LogicException(static::class . ' does not implement escape().');
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function isError(): bool {
 		return false;
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function errorNumber(): int {
 		return 0;
 	}
 
-	/** @inheritDoc */
+	/**
+	 * @inheritDoc
+	 */
 	public function errorMessage(): string {
 		return '';
 	}

@@ -8,11 +8,11 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Authorization\Api;
@@ -20,13 +20,19 @@ namespace Base3\CoreFoundation\Authorization\Api;
 use Base3\CoreFoundation\Api\IBase;
 use Base3\CoreFoundation\Usermanager\Permission;
 
-/** Plugin-discoverable feature description, not a second authorization decision service. */
+/**
+ * Plugin-discoverable feature description, not a second authorization decision service.
+ */
 interface IFeature extends IBase {
 
-	/** @return string Non-empty human-readable feature label for administrative UIs */
+	/**
+	 * @return string Non-empty human-readable feature label for administrative UIs
+	 */
 	public function getLabel(): string;
 
-	/** @return string Plain-language description of the feature's protected operations */
+	/**
+	 * @return string Plain-language description of the feature's protected operations
+	 */
 	public function getDescription(): string;
 
 	/**

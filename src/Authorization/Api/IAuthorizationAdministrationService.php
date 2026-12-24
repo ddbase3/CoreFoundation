@@ -8,11 +8,11 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Authorization\Api;
@@ -24,7 +24,9 @@ use Base3\CoreFoundation\Authorization\Dto\ResourceReference;
 use Base3\CoreFoundation\Authorization\Dto\SubjectReference;
 use Base3\CoreFoundation\Usermanager\Permission;
 
-/** Common rights-management contract; native authorities remain owners of grants and inheritance. */
+/**
+ * Common rights-management contract; native authorities remain owners of grants and inheritance.
+ */
 interface IAuthorizationAdministrationService {
 
 	/**

@@ -8,11 +8,11 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Privacy\Dto;
@@ -20,7 +20,9 @@ namespace Base3\CoreFoundation\Privacy\Dto;
 use Base3\CoreFoundation\Authorization\Dto\SubjectReference;
 use InvalidArgumentException;
 
-/** An exact subject selector within one authority instance, not proof of identity. */
+/**
+ * An exact subject selector within one authority instance, not proof of identity.
+ */
 final readonly class PrivacySubject {
 	/**
 	 * Native account IDs use the existing SubjectReference without login or email conversion.

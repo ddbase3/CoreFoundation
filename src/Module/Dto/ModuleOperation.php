@@ -8,16 +8,18 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Module\Dto;
 
-/** Explicit deployment operations; adoption verifies an existing installation. */
+/**
+ * Explicit deployment operations; adoption verifies an existing installation.
+ */
 enum ModuleOperation: string {
 	case INSTALL = 'install';
 	case ADOPT = 'adopt';

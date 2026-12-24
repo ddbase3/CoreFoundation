@@ -8,18 +8,20 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Module\Dto;
 
 use InvalidArgumentException;
 
-/** Non-personal, deterministic inventory of the owner's planned uninstall. */
+/**
+ * Non-personal, deterministic inventory of the owner's planned uninstall.
+ */
 final readonly class ModuleRemovalPlan {
 	/**
 	 * @param list<string> $resources Technical descriptions of all owned resource dispositions
@@ -48,7 +50,9 @@ final readonly class ModuleRemovalPlan {
 		if ($retainedProviders && !$retainedObligations) throw new InvalidArgumentException('Retained schema requires a surviving responsible owner.');
 	}
 
-	/** @return array<string,array> Serializable non-personal evidence */
+	/**
+	 * @return array<string,array> Serializable non-personal evidence
+	 */
 	public function toArray(): array {
 		return ['resources' => $this->resources, 'removedProviders' => $this->removedProviders,
 			'retainedProviders' => $this->retainedProviders, 'retainedObligations' => $this->retainedObligations];

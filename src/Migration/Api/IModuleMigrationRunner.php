@@ -8,16 +8,18 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Migration\Api;
 
-/** Lifecycle-specific operations of the existing migration owner. */
+/**
+ * Lifecycle-specific operations of the existing migration owner.
+ */
 interface IModuleMigrationRunner extends IMigrationRunner {
 	/**
 	 * Run the existing active composition with strict completion semantics.

@@ -8,18 +8,20 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Diagnostics\Inspection;
 
 use ParseError;
 
-/** Lexical PHP inspection. Never requires or instantiates inspected plugin classes. */
+/**
+ * Lexical PHP inspection. Never requires or instantiates inspected plugin classes.
+ */
 final class PhpSourceInspector {
 
 	/**
@@ -161,7 +163,9 @@ final class PhpSourceInspector {
 		return $result;
 	}
 
-	/** Resolve a type name only from its lexical namespace and imports. */
+	/**
+	 * Resolve a type name only from its lexical namespace and imports.
+	 */
 	private function resolveType(string $name, string $namespace, array $imports): string {
 		if(str_starts_with($name, '\\')) return ltrim($name, '\\');
 		if(str_starts_with($name, 'namespace\\')) return ltrim($namespace . substr($name, 9), '\\');
@@ -208,7 +212,9 @@ final class PhpSourceInspector {
 		return $methods;
 	}
 
-	/** @param array<string,string> $imports */
+	/**
+	 * @param array<string,string> $imports
+	 */
 	private function collectImports(string $statement, array &$imports): void {
 		if(preg_match('/^(function|const)\s+/i', $statement) === 1) return;
 		if(preg_match('/^([^{}]+)\{([^{}]+)\}$/', $statement, $match) === 1) {
@@ -223,7 +229,9 @@ final class PhpSourceInspector {
 		}
 	}
 
-	/** @param array<string,string> $imports */
+	/**
+	 * @param array<string,string> $imports
+	 */
 	private function addImport(string $part, array &$imports): void {
 		if(!preg_match('/^([A-Za-z_\\\\][A-Za-z0-9_\\\\]*)(?:\s+as\s+([A-Za-z_][A-Za-z0-9_]*))?$/iD', $part, $match)) return;
 		$name = ltrim($match[1], '\\');
@@ -314,7 +322,9 @@ final class PhpSourceInspector {
 		];
 	}
 
-	/** @param array<int,array|string> $tokens */
+	/**
+	 * @param array<int,array|string> $tokens
+	 */
 	private function previousSignificant(array $tokens, int $index): ?int {
 		for($i = $index - 1; $i >= 0; $i--) {
 			if(is_string($tokens[$i])) return null;

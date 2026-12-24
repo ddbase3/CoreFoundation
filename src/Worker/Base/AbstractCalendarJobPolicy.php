@@ -1,5 +1,20 @@
 <?php declare(strict_types=1);
 
+/***********************************************************************
+ * This file is part of CoreFoundation for BASE3 Framework.
+ *
+ * CoreFoundation defines the stable shared contracts of BASE3 Framework.
+ * It owns framework interfaces, models, DTOs, exceptions and common bases.
+ * Concrete core implementations depend on it, never the reverse.
+ *
+ * Developed by Daniel Dahme
+ * Licensed under GPL-3.0-or-later
+ * https://www.gnu.org/licenses/gpl-3.0.en.html
+ *
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
+ **********************************************************************/
+
 namespace Base3\CoreFoundation\Worker\Base;
 
 use Base3\CoreFoundation\State\Api\IStateStore;
@@ -20,14 +35,18 @@ abstract class AbstractCalendarJobPolicy extends AbstractJobExecutionPolicy {
 		protected readonly ITranslation $translation
 	) {}
 
-	/** Match a local civil date against previously schema-validated settings. */
+	/**
+	 * Match a local civil date against previously schema-validated settings.
+	 */
 	abstract protected function matchesDate(DateTimeImmutable $date): bool;
 
 	public function shouldRun(string $jobName) {
 		return $this->shouldRunAt($jobName, new DateTimeImmutable());
 	}
 
-	/** Evaluate without writing state. Invalid configurations deny execution. */
+	/**
+	 * Evaluate without writing state. Invalid configurations deny execution.
+	 */
 	protected function shouldRunAt(string $jobName, DateTimeImmutable $now): bool {
 		$this->setReason('');
 		if (!(new JsonSchemaValidator())->validate((object)$this->data, $this->getSchema())['valid']) {
@@ -54,7 +73,9 @@ abstract class AbstractCalendarJobPolicy extends AbstractJobExecutionPolicy {
 		$this->markRunAt($jobName, new DateTimeImmutable());
 	}
 
-	/** Record completion at the caller's successful run boundary. */
+	/**
+	 * Record completion at the caller's successful run boundary.
+	 */
 	protected function markRunAt(string $jobName, DateTimeImmutable $now): void {
 		$this->state->set($this->runKey($jobName), $now->format('Y-m-d H:i:s'));
 	}
@@ -67,7 +88,9 @@ abstract class AbstractCalendarJobPolicy extends AbstractJobExecutionPolicy {
 		return $this->translation->translate('WorkerPolicy', 'calendar_common', $key);
 	}
 
-	/** Complete the typed schema with the common time and optional instance ID. */
+	/**
+	 * Complete the typed schema with the common time and optional instance ID.
+	 */
 	protected function calendarSchema(string $title, array $fields): array {
 		return [
 			'type' => 'object',
@@ -119,7 +142,9 @@ abstract class AbstractCalendarJobPolicy extends AbstractJobExecutionPolicy {
 		];
 	}
 
-	/** At least one selected month must contain the requested day in some year. */
+	/**
+	 * At least one selected month must contain the requested day in some year.
+	 */
 	protected function monthDayConstraint(bool $multiple): array {
 		$monthKey = $multiple ? 'months' : 'month';
 		$months = static fn(array $allowed): array => $multiple

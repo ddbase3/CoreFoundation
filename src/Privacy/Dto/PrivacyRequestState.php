@@ -8,16 +8,18 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Privacy\Dto;
 
-/** Workflow state is separate from individual owner outcomes. */
+/**
+ * Workflow state is separate from individual owner outcomes.
+ */
 enum PrivacyRequestState: string {
 	case SUBMITTED = 'submitted';
 	case VERIFICATION_REQUIRED = 'verification_required';

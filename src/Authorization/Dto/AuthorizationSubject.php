@@ -8,19 +8,23 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Authorization\Dto;
 
-/** A subject available for native permissions administration. */
+/**
+ * A subject available for native permissions administration.
+ */
 final readonly class AuthorizationSubject {
 
-	/** @param array<string,mixed> $metadata Non-authoritative display metadata, never a permission assertion */
+	/**
+	 * @param array<string,mixed> $metadata Non-authoritative display metadata, never a permission assertion
+	 */
 	public function __construct(
 		public SubjectReference $reference,
 		public string $label,

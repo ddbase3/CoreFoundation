@@ -8,11 +8,11 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Diagnostics\Inspection;
@@ -23,7 +23,9 @@ use RecursiveIteratorIterator;
 use FilesystemIterator;
 use Throwable;
 
-/** Read-only source inventory for the existing BASE3 diagnostic checks. */
+/**
+ * Read-only source inventory for the existing BASE3 diagnostic checks.
+ */
 final class ModuleSourceInventory {
 
 	public function __construct(
@@ -136,7 +138,9 @@ final class ModuleSourceInventory {
 		return ['manifest' => $data, 'errors' => $errors];
 	}
 
-	/** @return list<string> */
+	/**
+	 * @return list<string>
+	 */
 	public function sourceFiles(string $root): array {
 		$dir = $root . '/src';
 		if(!is_dir($dir)) {

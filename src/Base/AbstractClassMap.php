@@ -8,11 +8,11 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Base;
@@ -68,7 +68,9 @@ abstract class AbstractClassMap implements IClassMap, ICheck {
 		return $targets;
 	}
 
-	/** Cache identity covers the existing classmap's actual selected roots. */
+	/**
+	 * Cache identity covers the existing classmap's actual selected roots.
+	 */
 	protected function cacheIdentity(): string {
 		$targets = $this->getScanTargets();
 		foreach ($targets as &$target) {
@@ -700,7 +702,9 @@ abstract class AbstractClassMap implements IClassMap, ICheck {
 		$this->writeCache($this->classMapFile, $str);
 	}
 
-	/** Publish a complete cache file, never a partially written PHP expression. */
+	/**
+	 * Publish a complete cache file, never a partially written PHP expression.
+	 */
 	private function writeCache(string $file, string $contents): void {
 		$temp = tempnam(dirname($file), '.classmap-');
 		if ($temp === false) throw new \RuntimeException('Could not create classmap cache.');

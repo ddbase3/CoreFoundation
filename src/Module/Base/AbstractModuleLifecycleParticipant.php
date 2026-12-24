@@ -8,11 +8,11 @@
  * Concrete core implementations depend on it, never the reverse.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
- * https://github.com/ddbase3/Base3Framework
+ * https://base3.de/v/corefoundation
+ * https://github.com/ddbase3/CoreFoundation
  **********************************************************************/
 
 namespace Base3\CoreFoundation\Module\Base;
@@ -22,7 +22,9 @@ use Base3\CoreFoundation\Module\Dto\ModuleOperation;
 use Base3\CoreFoundation\Module\Dto\ModuleRemovalPlan;
 use LogicException;
 
-/** Safe default: unsupported owner operations cannot certify completion. */
+/**
+ * Safe default: unsupported owner operations cannot certify completion.
+ */
 abstract class AbstractModuleLifecycleParticipant implements IModuleLifecycleParticipant {
 	public function transition(ModuleOperation $operation, ?string $previousVersion, string $sourceVersion): void {
 		throw new LogicException('Owner lifecycle transition is not implemented.');
