@@ -94,7 +94,8 @@ abstract class AbstractSourceDiagnosticCheck implements IDiagnosticCheck {
 			$status,
 			['inspected' => $inspected, 'failed' => count($failures), 'warning' => count($warnings), 'sample' => $sample],
 			$status === DiagnosticCheckResult::PASSED ? '' : 'remediation',
-			['inspected' => $inspected, 'failed' => count($failures), 'warning' => count($warnings)]
+			['inspected' => $inspected, 'failed' => count($failures), 'warning' => count($warnings)],
+			['failures' => $failures, 'warnings' => $warnings]
 		);
 	}
 

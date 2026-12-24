@@ -38,3 +38,8 @@ and Core implementation.
 The neutral `NestedSetDefinition` and `INestedSetService` contract store no
 personal data. Implementations and domain plugins control the actual
 transactional data operations, access rights and retention requirements.
+
+
+### Complete diagnostic findings
+
+Source diagnostics retain all categorized findings in the diagnostic result, independently of the compact message preview. Findings must exclude personal data, secrets and sensitive content. The authorized diagnostics response and user-initiated JSON clipboard export include these findings; no new persistent storage or external recipient is introduced.

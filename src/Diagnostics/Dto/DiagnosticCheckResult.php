@@ -24,7 +24,7 @@ use InvalidArgumentException;
  *
  * The caller resolves messageKey/remediationKey against the check's module
  * translations. Replacements and details may only contain scalar values or
- * null; check implementations are responsible for excluding personal data.
+ * null; findings contain complete categorized non-sensitive diagnostic strings. Check implementations are responsible for excluding personal data.
  */
 final readonly class DiagnosticCheckResult {
 
@@ -40,6 +40,7 @@ final readonly class DiagnosticCheckResult {
 	 * @param array<string, scalar|null> $replacements Values for {placeholder} substitutions
 	 * @param string $remediationKey Optional translation key for a suggested manual action
 	 * @param array<string, scalar|null> $details Optional named non-sensitive measurements
+	 * @param array<string, list<string>> $findings Complete categorized findings, without summary truncation
 	 * @throws InvalidArgumentException On unknown status, blank message or non-scalar values
 	 */
 	public function __construct(
@@ -47,13 +48,22 @@ final readonly class DiagnosticCheckResult {
 		public string $messageKey,
 		public array $replacements = [],
 		public string $remediationKey = '',
-		public array $details = []
+		public array $details = [],
+		public array $findings = []
 	) {
 		if(!in_array($status, [self::PASSED, self::WARNING, self::FAILED, self::ERROR, self::NOT_APPLICABLE], true)) {
 			throw new InvalidArgumentException('Unknown diagnostic status.');
 		}
 		if(trim($messageKey) === '') {
 			throw new InvalidArgumentException('A diagnostic message key is required.');
+		}
+		foreach($findings as $category => $items) {
+			if(!is_string($category) || $category === '' || !is_array($items) || !array_is_list($items)) {
+				throw new InvalidArgumentException('Diagnostic findings require named lists.');
+			}
+			foreach($items as $item) {
+				if(!is_string($item)) throw new InvalidArgumentException('Diagnostic findings require strings.');
+			}
 		}
 		foreach([$replacements, $details] as $values) {
 			foreach($values as $key => $value) {

@@ -40,3 +40,8 @@ identifiers for a specific domain tree scope. Implementation and database
 locking live in Core, not in this Foundation. The contract stores nothing
 and does not authorize requests. Test:
 `php plugin/CoreFoundation/test/Tree/NestedSetDefinitionSmoke.php`.
+
+
+### Complete diagnostic findings
+
+Source diagnostics retain all categorized findings in the diagnostic result, independently of the compact message preview. Findings must exclude personal data, secrets and sensitive content. The authorized diagnostics response and user-initiated JSON clipboard export include these findings; no new persistent storage or external recipient is introduced.
