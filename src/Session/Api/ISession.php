@@ -32,18 +32,42 @@ interface ISession {
 	public function started(): bool;
 
 	/**
-	 * Returns the unique session identifier.
+	 * Returns the identifier of the established request session, including after
+	 * release(). An identifier alone is not proof of an active session or login.
 	 *
-	 * @return string The session ID
+	 * @return string The session ID, or an empty string if none is established or resume was rejected.
 	 */
 	public function getId(): string;
 
 	/**
-	 * Starts the session if not already active.
+	 * Starts the session if not already active. A released session may only be
+	 * resumed with its original identity; failure must not create a replacement.
 	 *
 	 * @return bool True if session was started successfully
 	 */
 	public function start(): bool;
+
+	/**
+	 * Persist existing changes and release the session lock, without destroying
+	 * the session or changing its identifier. Already released/no session is a
+	 * successful no-op. No new session is created.
+	 * @return bool True if no lock remains and any required save succeeded.
+	 * @throws \Throwable If called inside an active scope.
+	 */
+	public function release(): bool;
+
+	/**
+	 * Execute a short synchronous operation under the existing session lock.
+	 * If this call acquires the session, persist changes and release it on exit,
+	 * also on exceptions. Nested scopes reuse the caller's lock. Read/modify/write
+	 * sequences belong inside one callback; this is not a transactional rollback
+	 * mechanism. Never hold this scope across remote requests or long waits.
+	 * @param callable():mixed $work Operation on the active session.
+	 * @return mixed The callback result.
+	 * @throws \Throwable If the same session cannot be opened, saved or released,
+	 * or the callback fails. No callback runs without an active session.
+	 */
+	public function withSession(callable $work): mixed;
 
 	/**
 	 * Destroys the current session.

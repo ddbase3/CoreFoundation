@@ -29,6 +29,10 @@ use Base3\CoreFoundation\Session\Api\ISession;
 abstract class AbstractSession implements ISession {
 
 	protected bool $isStarted = false;
+	private string $releasedId = '';
+	private mixed $releasedBinding = null;
+	private bool $resumeRejected = false;
+	private int $sessionScopeDepth = 0;
 
 	/**
 	 * Starts the session if not already active.
@@ -44,18 +48,104 @@ abstract class AbstractSession implements ISession {
 	}
 
 	public function getId(): string {
-		return $this->started() ? session_id() : '';
+		return $this->started() ? session_id() : ($this->resumeRejected ? '' : $this->releasedId);
+	}
+
+	/**
+	 * Host-specific identity binding, compared only while resuming an existing
+	 * session. The base has no knowledge of the host authentication schema.
+	 * This value is not authorization and is never persisted by the base.
+	 */
+	protected function resumeIdentityBinding(): mixed {
+		return null;
+	}
+
+	/** Native PHP session lifecycle shared by the existing PHP session adapters. */
+	protected function startNativeSession(?callable $configure = null): bool {
+		if ($this->resumeRejected) return false;
+		if ($this->started()) return true;
+		if ($this->releasedId !== '') {
+			if (session_status() === PHP_SESSION_NONE) {
+				if (session_id() !== $this->releasedId || !session_start()) {
+					$this->resumeRejected = true;
+					$this->isStarted = false;
+					return false;
+				}
+			}
+			if (session_status() !== PHP_SESSION_ACTIVE || session_id() !== $this->releasedId
+				|| $this->resumeIdentityBinding() !== $this->releasedBinding) {
+				if (session_status() === PHP_SESSION_ACTIVE) session_abort();
+				$_SESSION = [];
+				$this->resumeRejected = true;
+				$this->isStarted = false;
+				return false;
+			}
+			$this->isStarted = true;
+			return true;
+		}
+		if (session_status() === PHP_SESSION_ACTIVE) {
+			$this->isStarted = true;
+			return true;
+		}
+		if (PHP_SAPI === 'cli') return false;
+		if ($configure !== null) $configure();
+		$this->isStarted = session_start();
+		return $this->isStarted;
+	}
+
+	/** @inheritDoc */
+	public function release(): bool {
+		if ($this->sessionScopeDepth > 0) throw new \RuntimeException('Cannot release a session inside an active scope.');
+		if ($this->resumeRejected) return false;
+		if (session_status() !== PHP_SESSION_ACTIVE) {
+			$this->isStarted = false;
+			return true;
+		}
+		$id = session_id();
+		$binding = $this->resumeIdentityBinding();
+		if (!session_write_close()) return false;
+		$this->releasedId = $id;
+		$this->releasedBinding = $binding;
+		$this->isStarted = false;
+		// PHP does not allow changes to these options after response headers.
+		// The cookie was established by the original start; never issue a new
+		// cookie or cache header when opening a short scope later in the response.
+		foreach (['session.use_cookies' => '0', 'session.cache_limiter' => '', 'session.use_trans_sid' => '0', 'session.use_strict_mode' => '1'] as $name => $value) {
+			$current = ini_get($name);
+			if ($name === 'session.cache_limiter' ? $current === $value : (bool)$current === (bool)$value) continue;
+			if (headers_sent() || ini_set($name, $value) === false) {
+				$this->resumeRejected = true;
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** @inheritDoc */
+	public function withSession(callable $work): mixed {
+		$alreadyStarted = $this->started() || session_status() === PHP_SESSION_ACTIVE;
+		if (!$this->start() || !$this->started()) throw new \RuntimeException('Existing session could not be opened.');
+		$this->sessionScopeDepth++;
+		try {
+			return $work();
+		} finally {
+			$this->sessionScopeDepth--;
+			if (!$alreadyStarted && !$this->release()) throw new \RuntimeException('Session could not be saved and released.');
+		}
 	}
 
 	public function destroy(): bool {
 		if (!$this->started()) {
 			return false;
 		}
+		if ($this->sessionScopeDepth > 0) throw new \RuntimeException('Cannot destroy a session inside an active scope.');
 		$_SESSION = [];
-		if (session_status() === PHP_SESSION_ACTIVE) {
-			return session_destroy();
-		}
-		return false;
+		if (!session_destroy()) return false;
+		$this->isStarted = false;
+		$this->releasedId = '';
+		$this->releasedBinding = null;
+		$this->resumeRejected = true;
+		return true;
 	}
 
 	public function get(string $key, mixed $default = null): mixed {

@@ -31,6 +31,33 @@ use LogicException;
  */
 abstract class AbstractDatabase implements IDatabase {
 
+	/** Number of active connection scopes; concrete drivers must honor this. */
+	protected int $connectionScopeDepth = 0;
+
+	/** @inheritDoc */
+	public function withConnectionScope(callable $work): mixed {
+		throw new LogicException(static::class . ' does not support connection scopes.');
+	}
+
+	/**
+	 * Shared scope lifecycle for drivers that enforce physical connection pinning.
+	 * @param callable():mixed $work
+	 * @return mixed
+	 * @throws \Throwable Connection loss or callback failure.
+	 */
+	protected function runConnectionScope(callable $work): mixed {
+		$this->connect();
+		if (!$this->connected()) throw new \RuntimeException('Database connection not available.');
+		$this->connectionScopeDepth++;
+		try {
+			$result = $work();
+			if (!$this->connected()) throw new \RuntimeException('Scoped database connection was lost.');
+			return $result;
+		} finally {
+			$this->connectionScopeDepth--;
+		}
+	}
+
 	/**
 	 * @inheritDoc
 	 */

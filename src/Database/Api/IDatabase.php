@@ -29,7 +29,9 @@ namespace Base3\CoreFoundation\Database\Api;
  *
  * Consumers of this interface:
  * - SHOULD call connect() proactively before executing queries to guarantee connectivity
- * - MAY call connect() redundantly without side effects
+ * - MAY call connect() redundantly without replacing a live connection
+ * - MUST use withConnectionScope() for session-bound SQL state (locks, temporary
+ *   tables, session variables, or other state that must survive multiple operations)
  *
  * This explicit contract avoids:
  * - implicit connection assumptions
@@ -43,13 +45,17 @@ interface IDatabase {
 	 *
 	 * Semantics:
 	 * - Implementations MUST implement this as a lazy connect.
-	 * - Calling this method when already connected MUST be a no-op.
+	 * - A healthy connection MUST be reused. A known lost connection may be
+	 *   replaced before dispatching new work, outside a transaction or scope.
+	 * - An operation with an uncertain outcome MUST NOT be replayed.
+	 * @throws \RuntimeException If a required pinned connection has been lost.
 	 * - Calling this method multiple times MUST be safe.
 	 */
 	public function connect(): void;
 
 	/**
-	 * Indicates whether a database connection is currently active.
+	 * Indicates whether a database connection is established and not known lost.
+	 * Does not establish another connection or replay work.
 	 *
 	 * @return bool True if a connection is currently established.
 	 */
@@ -61,8 +67,21 @@ interface IDatabase {
 	 * Semantics:
 	 * - After disconnect(), connected() MUST return false.
 	 * - A subsequent call to connect() MUST re-establish the connection.
+	 * @throws \Throwable If a connection scope is active; a scope cannot be disconnected.
 	 */
 	public function disconnect(): void;
+
+	/**
+	 * Execute work on the same physical database connection. Nested scopes
+	 * reuse the outer connection. The callback owns its session-bound SQL
+	 * state and must release it before returning. Disconnect/reconnect is
+	 * forbidden inside the scope; a lost connection aborts work. No implicit
+	 * transaction, retry, or rollback of arbitrary SQL is implied.
+	 * @param callable():mixed $work Synchronous operation using this database.
+	 * @return mixed The callback result.
+	 * @throws \Throwable Connection/scope failure or the callback exception.
+	 */
+	public function withConnectionScope(callable $work): mixed;
 
 	/**
 	 * Begins a database transaction.
@@ -74,12 +93,14 @@ interface IDatabase {
 	public function beginTransaction(): void;
 
 	/**
-	 * Commits the current transaction.
+	 * Commits the current transaction on its original connection.
+	 * @throws \Throwable If the connection or commit fails; never reconnect to commit.
 	 */
 	public function commit(): void;
 
 	/**
-	 * Rolls back the current transaction.
+	 * Rolls back the current transaction on its original connection.
+	 * @throws \Throwable If the original connection or rollback fails.
 	 */
 	public function rollback(): void;
 

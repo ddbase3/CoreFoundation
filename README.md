@@ -45,3 +45,9 @@ and does not authorize requests. Test:
 ### Complete diagnostic findings
 
 Source diagnostics retain all categorized findings in the diagnostic result, and the full diagnostic message. Only the ClientStack presentation preview is shortened; the JSON report retains the complete message. Findings must exclude personal data, secrets and sensitive content. The authorized diagnostics response and user-initiated JSON clipboard export include these findings; no new persistent storage or external recipient is introduced.
+
+## Database and session lifecycle contracts
+
+`IDatabase::withConnectionScope(callable $work): mixed` pins a physical database connection for connection-local state. Nested scopes reuse the connection. An uncertain statement is not replayed; a lost connection may be replaced before new work only outside a scope or transaction. `AbstractDatabase` rejects unsupported scopes; drivers may use `runConnectionScope()` once they actually enforce pinning. `connected()` reports an established connection not known lost, not a guarantee of server reachability.
+
+`ISession::release(): bool` saves and unlocks the existing session; `ISession::withSession(callable $work): mixed` executes a short synchronous read/modify/write operation under the same session lock. It releases a lock it acquired, including on callback failure; it is not a rollback mechanism. `getId()` identifies the established session even while released, but never proves login or authorization. An invalid resume is rejected. Native adapters may use the existing `AbstractSession::startNativeSession()` and override `resumeIdentityBinding()` with the host's actual authentication identity. External implementations and test doubles must conform before the contracts are deployed.

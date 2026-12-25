@@ -43,3 +43,7 @@ transactional data operations, access rights and retention requirements.
 ### Complete diagnostic findings
 
 Source diagnostics retain all categorized findings in the diagnostic result, and the full diagnostic message. Only the ClientStack presentation preview is shortened; the JSON report retains the complete message. Findings must exclude personal data, secrets and sensitive content. The authorized diagnostics response and user-initiated JSON clipboard export include these findings; no new persistent storage or external recipient is introduced.
+
+## Connection and session lifecycle
+
+The scope contracts add no stores or recipients. The existing native session base retains the established identifier and a host-provided identity binding in the current request only to reject a changed identity on reopening. Existing session data remains in its configured handler. A closed session is not an authorization decision; the host must continue to enforce identity and authorization independently. Retention and deletion remain with the configured implementation.
