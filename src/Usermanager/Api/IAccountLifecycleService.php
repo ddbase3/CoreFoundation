@@ -12,9 +12,9 @@ interface IAccountLifecycleService {
 	public function canSendMail(): bool;
 
 	/**
-	 * Create a non-authenticatable account and send its verification code.
+	 * Create an unapproved visitor account and send its verification code.
 	 * @param array $data firstname, surname, email, language
-	 * @return bool Whether the request was accepted; never implies activation.
+	 * @return bool Whether the request was accepted; never implies membership or additional grants.
 	 * @throws \RuntimeException On infrastructure failure.
 	 */
 	public function register(string $login, #[\SensitiveParameter] string $password, array $data): bool;
@@ -35,7 +35,7 @@ interface IAccountLifecycleService {
 	public function changePassword(#[\SensitiveParameter] string $old, #[\SensitiveParameter] string $new): bool;
 
 	/**
-	 * List verified pending accounts only, with bounded server-side pagination.
+	 * List verified unapproved visitor accounts only, with bounded server-side pagination.
 	 * Requires explicit current native administration authority; does not mutate accounts.
 	 * @param int $page One-based page, at most 1000000.
 	 * @param int $pageSize Between 1 and 100 inclusive.
@@ -48,6 +48,6 @@ interface IAccountLifecycleService {
 	 */
 	public function pendingAccounts(int $page = 1, int $pageSize = 50, string $search = '', string $sort = 'name', string $direction = 'asc'): array;
 
-	/** @return bool Whether current authorization allowed activation of the verified pending account. */
+	/** @return bool Whether current authorization allowed approval of a verified visitor as a member. */
 	public function approve(int $id): bool;
 }

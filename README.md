@@ -59,3 +59,7 @@ IAccountLifecycleService and IAccountNotificationSender are optional contracts f
 ## Account approval administration
 
 The pending-account contract projects only verified pending account IDs, login names, full names, email addresses and verification timestamps. The bounded query and matching count require current native administration authority. No additional persistence is introduced.
+
+## Optional native login guard
+
+IAccountLoginGuard defines attempt reservation and post-password factor verification. Existing IAuthentication and IUsermanager signatures remain unchanged. IAccountLifecycleService documentation reflects mode 0 visitor registration and mode 1 approval. Embedded host implementations do not need an AccountSecurity binding.

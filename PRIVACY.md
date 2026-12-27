@@ -55,3 +55,7 @@ These optional contracts carry account identity, contact address and transient s
 ## Account approval administration
 
 The pending-account contract projects only verified pending account IDs, login names, full names, email addresses and verification timestamps. The bounded query and matching count require current native administration authority. No additional persistence is introduced.
+
+## Optional native login guard
+
+The guard contract introduces no storage or additional processing by itself. The application owning native accounts chooses its implementation.
