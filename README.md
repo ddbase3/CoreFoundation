@@ -51,3 +51,11 @@ Source diagnostics retain all categorized findings in the diagnostic result, and
 `IDatabase::withConnectionScope(callable $work): mixed` pins a physical database connection for connection-local state. Nested scopes reuse the connection. An uncertain statement is not replayed; a lost connection may be replaced before new work only outside a scope or transaction. `AbstractDatabase` rejects unsupported scopes; drivers may use `runConnectionScope()` once they actually enforce pinning. `connected()` reports an established connection not known lost, not a guarantee of server reachability.
 
 `ISession::release(): bool` saves and unlocks the existing session; `ISession::withSession(callable $work): mixed` executes a short synchronous read/modify/write operation under the same session lock. It releases a lock it acquired, including on callback failure; it is not a rollback mechanism. `getId()` identifies the established session even while released, but never proves login or authorization. An invalid resume is rejected. Native adapters may use the existing `AbstractSession::startNativeSession()` and override `resumeIdentityBinding()` with the host's actual authentication identity. External implementations and test doubles must conform before the contracts are deployed.
+
+## Optional account lifecycle
+
+IAccountLifecycleService and IAccountNotificationSender are optional contracts for native account owners. IUsermanager and host adapter signatures are unchanged. Only the authoritative exact identity lookup may add the opaque credentialRevision to User; no bulk credential data.
+
+## Account approval administration
+
+The pending-account contract projects only verified pending account IDs, login names, full names, email addresses and verification timestamps. The bounded query and matching count require current native administration authority. No additional persistence is introduced.

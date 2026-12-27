@@ -28,11 +28,13 @@ class User {
 	public $roles = array();
 	public $groups = array();
 	public $permissions = array();
+	/** Opaque native credential revision; only the authoritative identity lookup sets it. */
+	public $credentialRevision = null;
 
 	public static function fromArray(array $data): self {
 		$user = new self();
 
-		foreach (['id', 'userid', 'name', 'email', 'lang', 'role', 'roles', 'groups', 'permissions'] as $key) {
+		foreach (['id', 'userid', 'name', 'email', 'lang', 'role', 'roles', 'groups', 'permissions', 'credentialRevision'] as $key) {
 			if (array_key_exists($key, $data)) {
 				$user->$key = $data[$key];
 			}

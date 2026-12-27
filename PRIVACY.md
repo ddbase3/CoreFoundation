@@ -47,3 +47,11 @@ Source diagnostics retain all categorized findings in the diagnostic result, and
 ## Connection and session lifecycle
 
 The scope contracts add no stores or recipients. The existing native session base retains the established identifier and a host-provided identity binding in the current request only to reject a changed identity on reopening. Existing session data remains in its configured handler. A closed session is not an authorization decision; the host must continue to enforce identity and authorization independently. Retention and deletion remain with the configured implementation.
+
+## Account lifecycle contracts
+
+These optional contracts carry account identity, contact address and transient secrets to the native owner and configured sender. They add no storage or recipient by themselves.
+
+## Account approval administration
+
+The pending-account contract projects only verified pending account IDs, login names, full names, email addresses and verification timestamps. The bounded query and matching count require current native administration authority. No additional persistence is introduced.
