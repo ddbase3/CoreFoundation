@@ -79,3 +79,12 @@ absent. It is never silently replaced by a dynamic mock. Explicit defaults
 (such as ?IService $service = null) retain their original precedence, and
 explicit constructor overrides retain theirs. This allows discoverable
 components to represent genuinely unavailable optional capabilities.
+
+## Internal Microservice signatures
+
+The existing User, Time, Token, Hash and optional Auth headers now sign the
+HTTP method, authority, original path/query, content type, exact body digest,
+timestamp, nonce and exact URL-encoded actor with HMAC-SHA256. The old SHA-1
+format is rejected; coordinate all internal Microservice senders and receivers.
+ISelectedAuthentication exposes the accepted participant of the existing
+accesscontrol. IReplayTokenStore extends (does not change) IToken.

@@ -71,3 +71,12 @@ does not store or transmit credentials or session tokens itself.
 A required nullable constructor slot only resolves an already registered
 service or null. It does not create user data, persist a capability registry,
 grant authorization or introduce a new recipient, transfer or retention rule.
+
+## Internal request identity
+
+A trusted installation sends the authenticated login, a timestamp, nonce and
+signature over the existing protected HTTP transport. Neither a password nor
+masterpass is sent. The shared contracts store nothing; the receiving Core
+implementation owns replay prevention. Cross-host account authority is valid
+only for the same native user directory. Use verified HTTPS and limit access
+to the installation masterpass.

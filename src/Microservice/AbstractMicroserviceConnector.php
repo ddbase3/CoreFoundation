@@ -92,26 +92,25 @@ abstract class AbstractMicroserviceConnector implements IMicroserviceConnector, 
 	}
 
 	protected function httpPost($url, $data) {
-		$user = "internal";
-		$pass = $this->cnf['masterpass'] ?? '';
-		$time = time();
-		$token = $this->generateToken();
-		$header = array(
-			"user: " . urlencode((string) $user),
-			"time: " . urlencode((string) $time),
-			"token: " . urlencode((string) $token),
-			"hash: " . urlencode(sha1($pass . $time . $token))
-		);
-
-		if (!($this->flags & self::INTERNALONLY)) {
-			$autheduser = $this->accesscontrol == null ? null : $this->accesscontrol->getUserId();
-			if ($autheduser != null) $header[] = "auth: " . urlencode($autheduser);
+		$body = http_build_query($data);
+		$actor = null;
+		if (!($this->flags & self::INTERNALONLY) && $this->accesscontrol !== null) {
+			$identity = $this->accesscontrol->getUserId();
+			if (is_string($identity) && $identity !== '') $actor = $identity;
+			elseif (is_int($identity) && $identity > 0) $actor = (string)$identity;
+		}
+		$header = ['Content-Type: application/x-www-form-urlencoded'];
+		$secret = (string)($this->cnf['masterpass'] ?? '');
+		if ($secret === '') return null;
+		foreach (InternalHmacSignature::createHeaders($url,'POST',$body,'application/x-www-form-urlencoded',$actor,$secret) as $name=>$value) {
+			$header[] = $name . ': ' . $value;
 		}
 
 		$curl = curl_init($url);
 		curl_setopt($curl, CURLOPT_POST, true);
 		curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
-		curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query($data));
+		curl_setopt($curl, CURLOPT_POSTFIELDS, $body);
+		curl_setopt($curl, CURLOPT_FOLLOWLOCATION, false);
 		curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
 
 		// only if https disabled
@@ -144,7 +143,7 @@ abstract class AbstractMicroserviceConnector implements IMicroserviceConnector, 
 	protected function generateToken($length = 32) {
 		$characters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 		$random_string = "";
-		for ($p = 0; $p < $length; $p++) $random_string .= $characters[mt_rand(0, strlen($characters)-1)];
+		for ($p = 0; $p < $length; $p++) $random_string .= $characters[random_int(0, strlen($characters)-1)];
 		return $random_string;
 	}
 
