@@ -65,3 +65,9 @@ The guard contract introduces no storage or additional processing by itself. The
 The optional session capability defines browser cookie expiry only. Implementations
 must document session storage, retention, revocation and security; the Foundation
 does not store or transmit credentials or session tokens itself.
+
+## Optional service resolution
+
+A required nullable constructor slot only resolves an already registered
+service or null. It does not create user data, persist a capability registry,
+grant authorization or introduce a new recipient, transfer or retention rule.

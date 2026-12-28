@@ -70,3 +70,12 @@ IAccountLoginGuard defines attempt reservation and post-password factor verifica
 sessions that support a configurable remembered-login cookie. Hosts that manage
 their own sessions are unchanged. The capability neither authenticates an
 identity nor defines a separate token or session store.
+
+## Required nullable constructor dependency
+
+A classmap constructor parameter such as ?IService $service without an
+explicit default receives the registered service when present or null when
+absent. It is never silently replaced by a dynamic mock. Explicit defaults
+(such as ?IService $service = null) retain their original precedence, and
+explicit constructor overrides retain theirs. This allows discoverable
+components to represent genuinely unavailable optional capabilities.

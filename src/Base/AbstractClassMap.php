@@ -525,10 +525,10 @@ abstract class AbstractClassMap implements IClassMap, ICheck {
 					continue;
 				}
 
-				// FIX: nullable + default must use the default (not always null).
-				if ($nullable) {
-					if ($hasDefault) $params[] = $defaultValue;
-					else $params[] = null;
+				// An explicit default remains authoritative. A required nullable
+				// service slot accepts a registered dependency or null, not a mock.
+				if ($nullable && $hasDefault) {
+					$params[] = $defaultValue;
 					continue;
 				}
 
@@ -536,6 +536,8 @@ abstract class AbstractClassMap implements IClassMap, ICheck {
 					$value = $this->container->get($dep);
 				} elseif ($this->container->has($paramName)) {
 					$value = $this->container->get($paramName);
+				} elseif ($nullable) {
+					$value = null;
 				} else {
 					$mock = \Base3\CoreFoundation\Util\DynamicMockFactory::createMock($dep);
 					if ($mock === null) return null;
