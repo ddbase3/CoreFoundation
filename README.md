@@ -63,3 +63,10 @@ The pending-account contract projects only verified pending account IDs, login n
 ## Optional native login guard
 
 IAccountLoginGuard defines attempt reservation and post-password factor verification. Existing IAuthentication and IUsermanager signatures remain unchanged. IAccountLifecycleService documentation reflects mode 0 visitor registration and mode 1 approval. Embedded host implementations do not need an AccountSecurity binding.
+
+## Optional native session persistence
+
+`IPersistentSession` extends the existing `ISession` contract for standalone
+sessions that support a configurable remembered-login cookie. Hosts that manage
+their own sessions are unchanged. The capability neither authenticates an
+identity nor defines a separate token or session store.

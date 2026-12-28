@@ -59,3 +59,9 @@ The pending-account contract projects only verified pending account IDs, login n
 ## Optional native login guard
 
 The guard contract introduces no storage or additional processing by itself. The application owning native accounts chooses its implementation.
+
+## Optional session persistence
+
+The optional session capability defines browser cookie expiry only. Implementations
+must document session storage, retention, revocation and security; the Foundation
+does not store or transmit credentials or session tokens itself.
