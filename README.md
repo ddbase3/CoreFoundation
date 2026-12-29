@@ -88,3 +88,7 @@ timestamp, nonce and exact URL-encoded actor with HMAC-SHA256. The old SHA-1
 format is rejected; coordinate all internal Microservice senders and receivers.
 ISelectedAuthentication exposes the accepted participant of the existing
 accesscontrol. IReplayTokenStore extends (does not change) IToken.
+
+## Native account switching and creation
+
+Optional IAccountSwitchSession exposes the canonical authenticated browser session for a verified native-account switch and return. It is not a new identity provider or authorization authority.

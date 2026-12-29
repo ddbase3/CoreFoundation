@@ -80,3 +80,7 @@ masterpass is sent. The shared contracts store nothing; the receiving Core
 implementation owns replay prevention. Cross-host account authority is valid
 only for the same native user directory. Use verified HTTPS and limit access
 to the installation masterpass.
+
+## Native account switching and creation
+
+The contract defines only the original and current native session identities and an expiry. It adds no storage or independent authentication credentials.
