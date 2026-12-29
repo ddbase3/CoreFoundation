@@ -19,6 +19,7 @@ namespace Base3\CoreFoundation\Migration\Api;
 
 /**
  * Lifecycle-specific operations of the existing migration owner.
+ * @deprecated Operational module lifecycle is retired. Standalone Core does not invoke this contract.
  */
 interface IModuleMigrationRunner extends IMigrationRunner {
 	/**

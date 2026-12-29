@@ -18,7 +18,7 @@ A user-kind `SubjectReference` carries the exact native `User::$id` within its a
 
 ## Module lifecycle and privacy
 
-The Module subsystem defines neutral lifecycle operations, owner participation, removal plans and read-only status. Privacy defines the common provider/workflow contracts, subject and result types; see [privacy contracts](docs/privacy-contracts.md). Runtime lifecycle belongs to Core and request persistence to PrivacyDesk, not CoreFoundation.
+The Module subsystem provides dependency analysis and read-only historical status. Former operational module lifecycle interfaces are deprecated and are no longer invoked by standalone Core. The retained declarations support reading historical evidence and previously compiled plugin source. Privacy defines the common provider/workflow contracts, subject and result types; see [privacy contracts](docs/privacy-contracts.md). Request persistence belongs to PrivacyDesk, not CoreFoundation.
 
 ## ClassMap interface discovery
 

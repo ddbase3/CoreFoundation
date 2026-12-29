@@ -84,3 +84,7 @@ to the installation masterpass.
 ## Native account switching and creation
 
 The contract defines only the original and current native session identities and an expiry. It adds no storage or independent authentication credentials.
+
+## Source-based composition
+
+Operational module lifecycle contracts are deprecated; no standalone Core implementation invokes owner cleanup or resets migration evidence. Historical status DTOs remain technical read-only evidence. The contracts still introduce no new store, data recipient or transmission.

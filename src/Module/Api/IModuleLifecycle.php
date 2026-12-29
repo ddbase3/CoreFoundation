@@ -26,6 +26,7 @@ use Base3\CoreFoundation\Module\Dto\ModuleRemovalPlan;
  * Trusted deployment/host boundary, not a public request API. The caller must
  * authorize deployment, exclude concurrent operations and drain regular traffic,
  * background work and external entry points until the operation completes.
+ * @deprecated Operational module lifecycle is retired. Standalone Core does not invoke this contract.
  */
 interface IModuleLifecycle extends IModuleLifecycleStatus {
 	/**

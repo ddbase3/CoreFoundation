@@ -22,6 +22,7 @@ use Base3\CoreFoundation\Module\Dto\ModuleOperation;
 
 /**
  * Discoverable cross-module obligation check at the existing lifecycle boundary.
+ * @deprecated Operational module lifecycle is retired. Standalone Core does not invoke this contract.
  */
 interface IModuleLifecycleGuard extends IBase {
 	/**

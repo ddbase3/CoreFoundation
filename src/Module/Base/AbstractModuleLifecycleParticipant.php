@@ -24,6 +24,7 @@ use LogicException;
 
 /**
  * Safe default: unsupported owner operations cannot certify completion.
+ * @deprecated Operational module lifecycle is retired. Standalone Core does not invoke this contract.
  */
 abstract class AbstractModuleLifecycleParticipant implements IModuleLifecycleParticipant {
 	public function transition(ModuleOperation $operation, ?string $previousVersion, string $sourceVersion): void {

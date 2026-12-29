@@ -25,6 +25,7 @@ use Base3\CoreFoundation\Module\Dto\ModuleRemovalPlan;
  * Exactly one discovered participant per managed module with owned resources.
  * The deployment coordinator alone calls these operations, with normal requests
  * and workers drained. The owner uses existing storage/services, never a new DDL runner.
+ * @deprecated Operational module lifecycle is retired. Standalone Core does not invoke this contract.
  */
 interface IModuleLifecycleParticipant extends IBase {
 	/**
