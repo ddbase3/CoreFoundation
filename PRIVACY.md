@@ -88,3 +88,8 @@ The contract defines only the original and current native session identities and
 ## Source-based composition
 
 Operational module lifecycle contracts are deprecated; no standalone Core implementation invokes owner cleanup or resets migration evidence. Historical status DTOs remain technical read-only evidence. The contracts still introduce no new store, data recipient or transmission.
+
+The reserved local CLI identifier is not transmitted as a native account
+login. An actorless internal call still carries signed request metadata
+and the existing nonce; a receiver must enforce its own operation access
+rules. No new recipients, storage, permissions, or retention were added.

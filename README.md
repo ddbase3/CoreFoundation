@@ -92,3 +92,13 @@ accesscontrol. IReplayTokenStore extends (does not change) IToken.
 ## Native account switching and creation
 
 Optional IAccountSwitchSession exposes the canonical authenticated browser session for a verified native-account switch and return. It is not a new identity provider or authorization authority.
+
+### Reserved CLI identity (5.1.17)
+
+The existing connector distinguishes the installation-local identity
+`internal` from a native host account login. A CLI call signs the same
+request without the optional Auth header, exactly as INTERNALONLY does.
+The complete HMAC signature and nonce remain mandatory; the receiving
+authenticator does not authenticate a native actor in the absence of Auth.
+The change does not grant service access or authorize an anonymous user.
+The strict signature helper continues rejecting an explicit internal login.

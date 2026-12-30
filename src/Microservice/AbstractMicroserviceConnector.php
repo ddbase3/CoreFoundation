@@ -91,14 +91,22 @@ abstract class AbstractMicroserviceConnector implements IMicroserviceConnector, 
 		return $methoddata;
 	}
 
+	/**
+	 * Resolve the optional host-account identity for the signed transport.
+	 * The reserved CLI identity is installation-local, not a native login.
+	 * @return ?string Exact authenticated login, or null for actorless transport.
+	 * @throws \Throwable If the existing accesscontrol cannot resolve the identity.
+	 */
+	protected function internalActor(): ?string {
+		if (($this->flags & self::INTERNALONLY) || $this->accesscontrol === null) return null;
+		$identity = $this->accesscontrol->getUserId();
+		if (is_string($identity) && $identity !== '' && $identity !== 'internal') return $identity;
+		return is_int($identity) && $identity > 0 ? (string)$identity : null;
+	}
+
 	protected function httpPost($url, $data) {
 		$body = http_build_query($data);
-		$actor = null;
-		if (!($this->flags & self::INTERNALONLY) && $this->accesscontrol !== null) {
-			$identity = $this->accesscontrol->getUserId();
-			if (is_string($identity) && $identity !== '') $actor = $identity;
-			elseif (is_int($identity) && $identity > 0) $actor = (string)$identity;
-		}
+		$actor = $this->internalActor();
 		$header = ['Content-Type: application/x-www-form-urlencoded'];
 		$secret = (string)($this->cnf['masterpass'] ?? '');
 		if ($secret === '') return null;
