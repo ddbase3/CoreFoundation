@@ -62,7 +62,7 @@ The pending-account contract projects only verified pending account IDs, login n
 
 ## Optional native login guard
 
-IAccountLoginGuard defines attempt reservation and post-password factor verification. Existing IAuthentication and IUsermanager signatures remain unchanged. IAccountLifecycleService documentation reflects mode 0 visitor registration and mode 1 approval. Embedded host implementations do not need an AccountSecurity binding.
+IAccountLoginGuard defines attempt reservation, read-only post-password factor requirement discovery and factor verification. Existing IAuthentication and IUsermanager signatures remain unchanged. IAccountLifecycleService documentation reflects mode 0 visitor registration and mode 1 approval. Embedded host implementations do not need an AccountSecurity binding.
 
 ## Optional native session persistence
 
@@ -102,3 +102,7 @@ The complete HMAC signature and nonce remain mandatory; the receiving
 authenticator does not authenticate a native actor in the absence of Auth.
 The change does not grant service access or authorize an anonymous user.
 The strict signature helper continues rejecting an explicit internal login.
+
+## Interactive native login continuation
+
+IAccountLoginGuard gains requiresFactorAfterPassword(): true for an enrolled factor, false for none, null for a stale or invalid verified account. The same guard still owns actual verification and consumption. InteractiveLoginSession consolidates existing local form CSRF, opaque pending-handle bookkeeping, strict provider-result handling and the one-request remember preference. It is not an authentication participant and does not establish an identity by itself. IAuthentication::login() retains its signature; a continuation returned by the explicit provider is never returned as a local authenticated identity.

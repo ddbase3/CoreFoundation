@@ -93,3 +93,7 @@ The reserved local CLI identifier is not transmitted as a native account
 login. An actorless internal call still carries signed request metadata
 and the existing nonce; a receiver must enforce its own operation access
 rules. No new recipients, storage, permissions, or retention were added.
+
+## Interactive login session metadata
+
+The neutral InteractiveLoginSession helper retains only the exact submitted login, opaque central handle, current form step, absolute expiry and opt-in remember preference in the existing server-side PHP session. It does not retain the password, TOTP or recovery code. A successful completion consumes the pending metadata; cleared, cancelled and expired local entries are discarded. Abandoned session files remain subject to the host session garbage collection and backups. It exports only presentation booleans. Actual native password proof storage and HTTPS processing are owned by the composed runtime.

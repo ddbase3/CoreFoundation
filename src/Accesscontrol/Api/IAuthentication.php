@@ -47,7 +47,10 @@ interface IAuthentication extends IBase {
 	 * @param array<string, mixed>|null $credentials Explicit username/password fields or null for existing request behavior.
 	 * @return mixed The verified host authentication key understood by the active
 	 * usermanager, null when no identity is established, or an existing provider-specific
-	 * denial result. This MUST NOT be a different identifier merely because both
+	 * denial result (for example a provider-specific, short-lived continuation
+	 * after password verification). A continuation is not an authenticated user:
+	 * request-based providers must retain it privately and return null until
+	 * authentication is complete. This MUST NOT be a different identifier merely because both
 	 * identifiers are called user IDs. In Base3SystemUsermanager deployments the
 	 * key is the exact User::$userid login, NOT native User::$id; KeyHarbor user
 	 * credentials hold the latter and need a verified native lookup to obtain the former.
